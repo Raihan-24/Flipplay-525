@@ -14,7 +14,6 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
 
-            // satu media hanya boleh masuk sekali ke koleksi satu pengguna
             $table->unique(['media_id', 'user_id']);
         });
     }

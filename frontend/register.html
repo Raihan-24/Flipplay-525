@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">FlipPlay</a>
+    <nav class="links">
+      <a href="index.html" >Beranda</a>
+      <a href="studio.html" id="creator-studio-menu" class="hidden ">Creator Studio</a>
+    </nav>
+    <div class="auth">
+      <span id="nav-user" class="user-chip hidden"></span>
+      <a href="login.html" id="nav-login" class="btn line">Masuk</a>
+      <a href="register.html" id="nav-register" class="btn solid">Daftar</a>
+      <button type="button" id="logout-btn" class="btn line hidden">Keluar</button>
+    </div>
+  </header>
+
+  <main class="page narrow">
+    <section class="auth-card">
+      <h1>Daftar</h1>
+      <p class="sub">Akun baru otomatis memakai role user.</p>
+      <p id="notice" class="notice hidden"></p>
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="name">Nama</label>
+          <input type="text" id="name" name="name" placeholder="Nama lengkap" autocomplete="name">
+          <small id="error-name" class="error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="text" id="email" name="email" placeholder="nama@email.com" autocomplete="username">
+          <small id="error-email" class="error"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" autocomplete="new-password">
+          <small id="error-password" class="error"></small>
+        </div>
+        <p id="error-other" class="error"></p>
+        <button type="submit" class="btn solid wide">Daftar</button>
+      </form>
+      <p class="alt">Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

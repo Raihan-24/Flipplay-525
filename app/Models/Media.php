@@ -9,12 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Media extends Model
 {
-    // Jenis media (sama seperti subclass Anime, Drama, Manga, LightNovel di Modul 3)
     public const TYPES = ['anime', 'drama', 'manga', 'light_novel'];
 
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genre', 'year', 'total_units', 'score'];
+    protected $fillable = ['title', 'type', 'genre', 'year', 'total_units', 'score', 'thumbnail_path'];
 
     protected $casts = [
         'year' => 'integer',
@@ -22,13 +21,11 @@ class Media extends Model
         'score' => 'float',
     ];
 
-    // Relasi many-to-many: satu media dikoleksi oleh banyak pengguna
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'media_user')->withTimestamps();
     }
 
-    // Accessor: pengganti getUnitName() di Modul 3
     protected function unitName(): Attribute
     {
         return Attribute::get(fn () => match ($this->type) {
@@ -38,7 +35,6 @@ class Media extends Model
         });
     }
 
-    // Query scope: filter judul (dipakai ?search=...)
     public function scopeSearch(Builder $query, ?string $keyword): Builder
     {
         return $keyword
@@ -46,7 +42,6 @@ class Media extends Model
             : $query;
     }
 
-    // Query scope: filter jenis (dipakai ?type=...)
     public function scopeOfType(Builder $query, ?string $type): Builder
     {
         return $type

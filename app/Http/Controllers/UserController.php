@@ -10,30 +10,27 @@ use App\Models\User;
 
 class UserController extends Controller
 {
-    // GET /api/users
     public function index()
     {
         return UserResource::collection(User::paginate(10));
     }
 
-    // GET /api/users/{user}  (beserta koleksi media miliknya)
     public function show(User $user)
     {
         return new UserResource($user->load('media'));
     }
 
-    // GET /api/users/{user}/collection  (menampilkan koleksi media pengguna)
     public function collection(User $user)
     {
         return MediaResource::collection($user->media()->paginate(10));
     }
 
-    // POST /api/users/{user}/collection  (custom action: attach)
     public function addToCollection(AddToCollectionRequest $request, User $user)
     {
+        $this->ensureOwner($user);
+
         $mediaId = $request->validated()['media_id'];
 
-        // cegah duplikat -> 409 Conflict
         if ($user->media()->where('media.id', $mediaId)->exists()) {
             return response()->json(['message' => 'Media sudah ada di koleksi'], 409);
         }
@@ -46,9 +43,10 @@ class UserController extends Controller
         ], 201);
     }
 
-    // DELETE /api/users/{user}/collection/{media}  (custom action: detach)
     public function removeFromCollection(User $user, Media $media)
     {
+        $this->ensureOwner($user);
+
         if (! $user->media()->where('media.id', $media->id)->exists()) {
             return response()->json(['message' => 'Media tidak ada di koleksi'], 404);
         }
@@ -56,5 +54,14 @@ class UserController extends Controller
         $user->media()->detach($media->id);
 
         return response()->json(['message' => 'Media berhasil dihapus dari koleksi']);
+    }
+
+    private function ensureOwner(User $user): void
+    {
+        abort_if(
+            (int) auth('api')->id() !== $user->id,
+            403,
+            'Anda hanya boleh mengubah koleksi milik sendiri'
+        );
     }
 }

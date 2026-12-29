@@ -18,7 +18,10 @@ class MediaResource extends JsonResource
             'total_units' => $this->total_units,
             'unit_name' => $this->unit_name,
             'score' => $this->score,
-            // hanya tampil kalau relasi users sudah dimuat (with / load)
+            'thumbnail_path' => $this->thumbnail_path,
+            'thumbnail_url' => $this->thumbnail_path
+                ? asset('storage/' . $this->thumbnail_path)
+                : null,
             'users' => UserResource::collection($this->whenLoaded('users')),
         ];
     }

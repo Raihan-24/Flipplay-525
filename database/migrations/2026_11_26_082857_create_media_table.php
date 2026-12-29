@@ -11,10 +11,10 @@ return new class extends Migration
         Schema::create('media', function (Blueprint $table) {
             $table->id();
             $table->string('title')->unique();
-            $table->string('type');                          // anime, drama, manga, light_novel
+            $table->string('type');                          
             $table->string('genre');
             $table->unsignedSmallInteger('year');
-            $table->unsignedInteger('total_units')->default(1); // jumlah episode / bab / volume
+            $table->unsignedInteger('total_units')->default(1);
             $table->decimal('score', 3, 1)->nullable();
             $table->timestamps();
         });

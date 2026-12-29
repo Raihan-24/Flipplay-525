@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">FlipPlay</a>
+    <nav class="links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="studio.html" id="creator-studio-menu" class="hidden ">Creator Studio</a>
+    </nav>
+    <div class="auth">
+      <span id="nav-user" class="user-chip hidden"></span>
+      <a href="login.html" id="nav-login" class="btn line">Masuk</a>
+      <a href="register.html" id="nav-register" class="btn solid">Daftar</a>
+      <button type="button" id="logout-btn" class="btn line hidden">Keluar</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Temukan tontonan dan bacaan berikutnya</h1>
+      <p>Katalog anime, drama, manga, dan light novel dari FlipPlay.</p>
+      <form id="filter-form" class="filters">
+        <input type="text" id="search" placeholder="Cari judul">
+        <select id="type" aria-label="Jenis konten">
+          <option value="">Semua jenis</option>
+          <option value="anime">Anime</option>
+          <option value="drama">Drama</option>
+          <option value="manga">Manga</option>
+          <option value="light_novel">Light novel</option>
+        </select>
+        <button type="submit" class="btn solid">Cari</button>
+      </form>
+    </section>
+
+    <p id="notice" class="notice hidden"></p>
+    <p id="status-message" class="status"></p>
+    <div id="media-list" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

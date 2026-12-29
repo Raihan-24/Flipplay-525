@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">FlipPlay</a>
+    <nav class="links">
+      <a href="index.html" >Beranda</a>
+      <a href="studio.html" id="creator-studio-menu" class="hidden active">Creator Studio</a>
+    </nav>
+    <div class="auth">
+      <span id="nav-user" class="user-chip hidden"></span>
+      <a href="login.html" id="nav-login" class="btn line">Masuk</a>
+      <a href="register.html" id="nav-register" class="btn solid">Daftar</a>
+      <button type="button" id="logout-btn" class="btn line hidden">Keluar</button>
+    </div>
+  </header>
+
+  <main class="page hidden" id="studio-content">
+    <h1 class="page-title">Creator Studio</h1>
+    <p id="notice" class="notice hidden"></p>
+
+    <div class="studio">
+      <section class="card">
+        <h2 id="form-title">Tambah konten</h2>
+        <form id="media-form" novalidate>
+          <div class="field">
+            <label for="title">Judul</label>
+            <input type="text" id="title" name="title" placeholder="Contoh: Frieren">
+            <small id="error-title" class="error"></small>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="type">Jenis</label>
+              <select id="type" name="type">
+                <option value="">Pilih jenis</option>
+                <option value="anime">Anime</option>
+                <option value="drama">Drama</option>
+                <option value="manga">Manga</option>
+                <option value="light_novel">Light novel</option>
+              </select>
+              <small id="error-type" class="error"></small>
+            </div>
+            <div class="field">
+              <label for="genre">Genre</label>
+              <input type="text" id="genre" name="genre" placeholder="Fantasy">
+              <small id="error-genre" class="error"></small>
+            </div>
+          </div>
+          <div class="three">
+            <div class="field">
+              <label for="year">Tahun</label>
+              <input type="number" id="year" name="year" placeholder="2023">
+              <small id="error-year" class="error"></small>
+            </div>
+            <div class="field">
+              <label for="total_units">Jumlah</label>
+              <input type="number" id="total_units" name="total_units" placeholder="28">
+              <small id="error-total_units" class="error"></small>
+            </div>
+            <div class="field">
+              <label for="score">Skor (0-10)</label>
+              <input type="number" id="score" name="score" step="0.1" placeholder="9.3">
+              <small id="error-score" class="error"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="thumbnail">Cover (jpg, png, webp, maks 2 MB)</label>
+            <input type="file" id="thumbnail" name="thumbnail" accept="image/png,image/jpeg,image/webp">
+            <small id="error-thumbnail" class="error"></small>
+            <img id="file-preview" class="file-preview hidden" alt="Pratinjau file yang dipilih">
+          </div>
+          <p id="error-other" class="error"></p>
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn solid">Simpan konten</button>
+            <button type="button" id="cancel-btn" class="btn line hidden">Batal</button>
+          </div>
+        </form>
+        <div id="upload-result" class="upload-result hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>Daftar konten</h2>
+        <p id="status-message" class="status"></p>
+        <div id="studio-list"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

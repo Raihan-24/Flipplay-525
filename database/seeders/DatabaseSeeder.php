@@ -10,12 +10,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Pengguna (ID 1, 2, 3)
         User::factory()->create(['name' => 'Budi', 'email' => 'budi@example.com']);
         User::factory()->create(['name' => 'Sari', 'email' => 'sari@example.com']);
         User::factory()->create(['name' => 'Andi', 'email' => 'andi@example.com']);
 
-        // Media (data awal sama seperti demo Modul 3)
         $items = [
             ['title' => 'Demon Slayer', 'type' => 'anime', 'genre' => 'Action', 'year' => 2019, 'total_units' => 26, 'score' => 8.7],
             ['title' => 'Squid Game', 'type' => 'drama', 'genre' => 'Thriller', 'year' => 2021, 'total_units' => 9, 'score' => 8.0],
@@ -26,5 +24,7 @@ class DatabaseSeeder extends Seeder
         foreach ($items as $item) {
             Media::create($item);
         }
+
+        $this->call(CreatorSeeder::class);
     }
 }
